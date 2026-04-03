@@ -1,0 +1,88 @@
+.sidebar-container {
+    width: 260px;
+    background: rgba(10, 10, 18, 0.98);
+    border-right: 2px solid var(--neon-cyan);
+    padding: 2.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 0 30px rgba(0, 242, 255, 0.1);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.6);
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    cursor: pointer;
+}
+
+.sidebar-logo span {
+    color: #fff;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+}
+
+.sidebar-btn {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-silver);
+    text-align: left;
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.sidebar-btn:hover {
+    background: rgba(0, 242, 255, 0.05);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    transform: translateX(5px);
+}
+
+.sidebar-btn.active {
+    background: rgba(0, 242, 255, 0.1);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+    border-left: 4px solid var(--neon-cyan);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+}
+
+.logout-btn {
+    color: var(--neon-pink);
+    border-color: rgba(255, 45, 149, 0.1);
+}
+
+.logout-btn:hover {
+    background: rgba(255, 45, 149, 0.05);
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+}

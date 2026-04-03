@@ -1,0 +1,219 @@
+/* login.css - Cyberpunk Auth Theme */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: transparent;
+    font-family: 'Rajdhani', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Animated Cyber-Circle Background --- */
+.auth-container::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(157, 0, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+    animation: float-slow 15s infinite ease-in-out;
+    z-index: 1;
+}
+
+.auth-container::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 242, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    bottom: -100px;
+    left: -100px;
+    animation: float-slow 12s infinite ease-in-out reverse;
+    z-index: 1;
+}
+
+@keyframes float-slow {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(50px, 50px); }
+}
+
+.login-box {
+    width: 100%;
+    max-width: 450px;
+    background: var(--glass);
+    padding: 3.5rem;
+    border-radius: 0;
+    border: 2px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.2), inset 0 0 15px rgba(0, 242, 255, 0.1);
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+    clip-path: polygon(10% 0%, 100% 0%, 100% 90%, 90% 100%, 0% 100%, 0% 10%);
+}
+
+.login-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--neon-cyan);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.auth-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.auth-header h1 span {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.auth-header p {
+    color: var(--text-silver);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.input-group {
+    margin-bottom: 1.8rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-group input:focus, .input-group select:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    background: rgba(0, 242, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: var(--neon-cyan);
+    color: var(--cyber-black);
+    border: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+}
+
+.login-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.5);
+    filter: brightness(1.1);
+}
+
+.login-btn:disabled {
+    background: #333;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.error-msg {
+    background: rgba(255, 0, 122, 0.1);
+    color: var(--neon-pink);
+    padding: 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+    border-left: 4px solid var(--neon-pink);
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 1rem;
+    color: var(--text-silver);
+}
+
+.auth-footer a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 0.5rem;
+    transition: all 0.3s;
+    text-shadow: 0 0 5px rgba(0, 242, 255, 0.3);
+}
+
+.auth-footer a:hover {
+    text-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* Custom Styles for Select */
+select option {
+    background: #0a0a14;
+    color: white;
+}
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 2.5rem 2rem;
+        clip-path: none;
+    }
+}
+
+.auth-footer a:hover {
+    text-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* Custom Styles for Select */
+select option {
+    background: #0a0a14;
+    color: white;
+}
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 2.5rem 2rem;
+        clip-path: none;
+    }
+}
