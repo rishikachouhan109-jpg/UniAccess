@@ -13,11 +13,11 @@ router.get('/', auth, async (req, res) => {
         if (attendance.length === 0) {
             console.log(`ℹ️ No attendance for ${req.user.id}, providing neural sample data.`);
             attendance = [
-                { subject: 'AI', status: 'Present', time: '10:00 AM', date: new Date() },
-                { subject: 'ML', status: 'Present', time: '11:30 AM', date: new Date() },
-                { subject: 'OS', status: 'Absent', time: '09:00 AM', date: new Date() },
-                { subject: 'DBMS', status: 'Present', time: '02:00 PM', date: new Date() },
-                { subject: 'CN', status: 'Present', time: '10:00 AM', date: new Date() },
+                { subject: 'Natural Language Processing', status: 'Present', time: '10:00 AM', date: new Date() },
+                { subject: 'Automata and Compiler Design', status: 'Present', time: '11:30 AM', date: new Date() },
+                { subject: 'Introduction to Data Science', status: 'Absent', time: '09:00 AM', date: new Date() },
+                { subject: 'Software Engineering', status: 'Present', time: '02:00 PM', date: new Date() },
+                { subject: 'Japanese', status: 'Present', time: '10:00 AM', date: new Date() },
             ];
         }
         

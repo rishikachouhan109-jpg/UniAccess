@@ -16,11 +16,11 @@ const Exams = () => {
     }, [token, navigate]);
 
     const [exams] = useState([
-        { subject: 'Artificial Intelligence', date: '2026-04-15', time: '10:00 AM', room: 'LHC-201', type: 'Mid-Sem' },
-        { subject: 'Machine Learning', date: '2026-04-18', time: '02:00 PM', room: 'LHC-305', type: 'Mid-Sem' },
-        { subject: 'Operating Systems', date: '2026-04-20', time: '10:00 AM', room: 'LHC-101', type: 'Mid-Sem' },
-        { subject: 'Database Management', date: '2026-04-22', time: '02:00 PM', room: 'LHC-202', type: 'Mid-Sem' },
-        { subject: 'Computer Networks', date: '2026-04-25', time: '10:00 AM', room: 'LHC-303', type: 'Mid-Sem' },
+        { subject: 'Natural Language Processing', date: '2026-04-15', time: '10:00 AM', room: 'LHC-201', type: 'Mid-Sem' },
+        { subject: 'Automata and Compiler Design', date: '2026-04-18', time: '02:00 PM', room: 'LHC-305', type: 'Mid-Sem' },
+        { subject: 'Introduction to Data Science', date: '2026-04-20', time: '10:00 AM', room: 'LHC-101', type: 'Mid-Sem' },
+        { subject: 'Software Engineering', date: '2026-04-22', time: '02:00 PM', room: 'LHC-202', type: 'Mid-Sem' },
+        { subject: 'Japanese', date: '2026-04-25', time: '10:00 AM', room: 'LHC-303', type: 'Mid-Sem' },
     ]);
 
     return (

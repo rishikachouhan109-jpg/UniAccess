@@ -29,26 +29,10 @@ const NoticePage = () => {
 
     const fetchNotices = async () => {
         try {
-            setLoading(true);
             const res = await axios.get('http://127.0.0.1:5000/api/notices', {
                 headers: { 'x-auth-token': token }
             });
-            let data = Array.isArray(res.data) ? res.data : [];
-            
-            if (userRole === 'warden') {
-                data = [
-                    { title: 'Hostel Maintenance', content: 'Cleaning of water tanks will take place this Sunday from 10 AM to 2 PM.', date: '2026-04-01', type: 'urgent', author: 'Maintenance Team' },
-                    { title: 'Late Entry Policy', content: 'Students returning after 9 PM must register their entry in the digital logbook.', date: '2026-04-02', type: 'info', author: 'Warden Office' },
-                    { title: 'New Room Allocation', content: 'Room allocation for the next semester starts next week. Check the portal for details.', date: '2026-04-03', type: 'event', author: 'Admin' },
-                ];
-            } else if (data.length === 0) {
-                data = [
-                    { title: 'Holiday Notice', content: 'The university will remain closed on April 10th for Spring Break.', date: '2026-04-01', type: 'info', author: 'Admin' },
-                    { title: 'Exam Registration', content: 'Final registration for Mid-Sem exams ends on April 5th.', date: '2026-04-02', type: 'urgent', author: 'Exam Cell' },
-                    { title: 'Hackathon 2026', content: 'Join the annual university hackathon. Registrations open now!', date: '2026-04-03', type: 'event', author: 'Admin' },
-                ];
-            }
-            setNotices(data);
+            setNotices(res.data);
         } catch (err) {
             console.error("Error fetching notices", err);
             const dummyData = userRole === 'warden' ? [

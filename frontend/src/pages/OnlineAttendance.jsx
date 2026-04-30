@@ -4,8 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
     UserCheck, Users, Search, ChevronLeft, CheckCircle, 
     XCircle, LayoutDashboard, Calendar, FileText, Send, 
-    Cpu, Bell, LogOut, Box, Trophy, MessageSquare, Plus, Edit, Book, CreditCard
+    Cpu, Bell, LogOut, Box, Trophy, MessageSquare, Plus, Edit, Book, CreditCard, Download, ExternalLink, BarChart2
 } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LineChart, Line } from 'recharts';
 import axios from 'axios';
 import Sidebar from '../components/Sidebar';
 import './Dashboard.css';
@@ -16,12 +17,27 @@ const OnlineAttendance = () => {
     const userRole = localStorage.getItem("userRole") || "student";
     const [activeTab, setActiveTab] = useState('attendance');
     const [searchTerm, setSearchTerm] = useState('');
+    const [selectedAssignment, setSelectedAssignment] = useState(null);
     const [assignments] = useState([
-        { id: 1, title: 'AI Neural Networks Project', dueDate: '2026-04-10', status: 'Pending Review', submissions: 12, total: 40 },
-        { id: 2, title: 'Database Normalization Quiz', dueDate: '2026-04-08', status: 'Graded', submissions: 38, total: 40 },
-        { id: 3, title: 'Operating Systems Kernel Lab', dueDate: '2026-04-15', status: 'Active', submissions: 5, total: 40 },
-        { id: 4, title: 'Cloud Infrastructure Setup', dueDate: '2026-04-12', status: 'Active', submissions: 0, total: 40 },
+        { id: 1, title: 'Natural Language Processing Project', dueDate: '2026-04-10', status: 'Pending Review', submissions: 12, total: 40 },
+        { id: 2, title: 'Automata and Compiler Design Quiz', dueDate: '2026-04-08', status: 'Graded', submissions: 38, total: 40 },
+        { id: 3, title: 'Introduction to Data Science Lab', dueDate: '2026-04-15', status: 'Active', submissions: 5, total: 40 },
+        { id: 4, title: 'Software Engineering Implementation', dueDate: '2026-04-12', status: 'Active', submissions: 0, total: 40 },
     ]);
+
+    const [materials] = useState([
+        { id: 1, name: 'NLP Unit 1 Notes.pdf', size: '2.4 MB', type: 'PDF', date: '2026-04-01' },
+        { id: 2, name: 'Compiler Design Lecture 5.mp4', size: '156 MB', type: 'Video', date: '2026-03-28' },
+        { id: 3, name: 'Data Science Case Study.docx', size: '1.1 MB', type: 'DOCX', date: '2026-03-25' },
+    ]);
+
+    const performanceData = [
+        { subject: 'NLP', attendance: 85, score: 78 },
+        { subject: 'Automata', attendance: 72, score: 82 },
+        { subject: 'Data Science', attendance: 90, score: 88 },
+        { subject: 'Soft. Engg', attendance: 78, score: 75 },
+        { subject: 'Japanese', attendance: 65, score: 92 },
+    ];
 
     useEffect(() => {
         if (!token) {
@@ -30,10 +46,12 @@ const OnlineAttendance = () => {
     }, [token, navigate]);
     
     const [students] = useState([
-        { id: 1, name: 'Rishi Student', enrollment: '0101CS221001', status: 'Present', gpa: 8.7 },
-        { id: 2, name: 'Aditya Kumar', enrollment: '0101CS221002', status: 'Absent', gpa: 7.5 },
-        { id: 3, name: 'Sneha Gupta', enrollment: '0101CS221003', status: 'Present', gpa: 9.2 },
-        { id: 4, name: 'Rahul Verma', enrollment: '0101CS221004', status: 'Present', gpa: 8.1 },
+        { id: 1, name: 'Rishika Chouhan', enrollment: '0101CS221001', status: 'Present', gpa: 8.7 },
+        { id: 2, name: 'Kritika Kushwah', enrollment: '0101CS221002', status: 'Absent', gpa: 7.5 },
+        { id: 3, name: 'Shagun Bhadouria', enrollment: '0101CS221003', status: 'Present', gpa: 9.2 },
+        { id: 4, name: 'Khushi Verma', enrollment: '0101CS221004', status: 'Present', gpa: 8.1 },
+        { id: 5, name: 'Poorva Pancholi', enrollment: '0101CS221005', status: 'Present', gpa: 8.5 },
+        { id: 6, name: 'Siddharth Toshniwal', enrollment: '0101CS221006', status: 'Present', gpa: 8.9 },
     ]);
 
     const filteredStudents = students.filter(s => 
@@ -45,7 +63,7 @@ const OnlineAttendance = () => {
         try {
             await axios.post('http://127.0.0.1:5000/api/attendance', {
                 userId: studentId,
-                subject: 'AI', // Default for now
+                subject: 'Natural Language Processing', // Default for now
                 status,
                 time: new Date().toLocaleTimeString()
             }, {
@@ -144,43 +162,85 @@ const OnlineAttendance = () => {
                     )}
 
                     {activeTab === 'material' && userRole === 'faculty' && (
-                        <motion.div key="material" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="dashboard-grid">
-                            <div className="feature-card aesthetic-card" style={{ borderTop: '3px solid var(--neon-purple)' }}>
-                                <Box size={32} color="var(--neon-purple)" />
-                                <h4>UPLOAD NOTES</h4>
-                                <p>Deploy PDF or DOCX research notes to the student matrix.</p>
-                                <button className="nav-btn" style={{ marginTop: '1rem', width: '100%', borderColor: 'var(--neon-purple)', color: 'var(--neon-purple)', background: 'transparent', padding: '0.8rem', cursor: 'pointer' }}>UPLOAD</button>
+                        <motion.div key="material" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}>
+                            <div className="dashboard-grid">
+                                <div className="feature-card aesthetic-card" style={{ borderTop: '3px solid var(--neon-purple)' }}>
+                                    <Box size={32} color="var(--neon-purple)" />
+                                    <h4>UPLOAD NOTES</h4>
+                                    <p>Deploy PDF or DOCX research notes to the student matrix.</p>
+                                    <button className="nav-btn" style={{ marginTop: '1rem', width: '100%', borderColor: 'var(--neon-purple)', color: 'var(--neon-purple)', background: 'transparent', padding: '0.8rem', cursor: 'pointer' }}>UPLOAD</button>
+                                </div>
+                                <div className="feature-card aesthetic-card" style={{ borderTop: '3px solid var(--neon-cyan)' }}>
+                                    <Cpu size={32} color="var(--neon-cyan)" />
+                                    <h4>VIDEO LECTURES</h4>
+                                    <p>Sync video stream links for asynchronous learning.</p>
+                                    <button className="nav-btn" style={{ marginTop: '1rem', width: '100%', borderColor: 'var(--neon-cyan)', color: 'var(--neon-cyan)', background: 'transparent', padding: '0.8rem', cursor: 'pointer' }}>LINK SYNC</button>
+                                </div>
                             </div>
-                            <div className="feature-card aesthetic-card" style={{ borderTop: '3px solid var(--neon-cyan)' }}>
-                                <Cpu size={32} color="var(--neon-cyan)" />
-                                <h4>VIDEO LECTURES</h4>
-                                <p>Sync video stream links for asynchronous learning.</p>
-                                <button className="nav-btn" style={{ marginTop: '1rem', width: '100%', borderColor: 'var(--neon-cyan)', color: 'var(--neon-cyan)', background: 'transparent', padding: '0.8rem', cursor: 'pointer' }}>LINK SYNC</button>
+
+                            <div className="info-box wide aesthetic-card" style={{ marginTop: '2rem' }}>
+                                <h3 className="glow-label">RECENTLY DEPLOYED ASSETS</h3>
+                                <div className="request-list" style={{ marginTop: '1.5rem' }}>
+                                    {materials.map(mat => (
+                                        <div key={mat.id} className="request-item" style={{ borderLeftColor: mat.type === 'Video' ? 'var(--neon-cyan)' : 'var(--neon-purple)' }}>
+                                            <div className="req-info">
+                                                <h4 className="req-title">{mat.name}</h4>
+                                                <p style={{ color: 'var(--text-silver)' }}>{mat.size} • DEPLOYED: {mat.date}</p>
+                                            </div>
+                                            <div style={{ display: 'flex', gap: '1rem' }}>
+                                                <button className="icon-action-btn" title="Download"><Download size={16} /></button>
+                                                <button className="icon-action-btn" style={{ color: 'var(--neon-pink)' }} title="Delete"><XCircle size={16} /></button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </motion.div>
                     )}
 
                     {activeTab === 'assignments' && (
                         <motion.div key="assignments" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="info-box wide aesthetic-card">
-                            <h3 className="glow-label">ASSIGNMENT TERMINAL</h3>
-                            <div className="request-list" style={{ marginTop: '2rem' }}>
-                                {assignments.map(asm => (
-                                    <div key={asm.id} className="request-item" style={{ borderLeftColor: asm.status === 'Active' ? 'var(--neon-purple)' : 'var(--neon-cyan)' }}>
-                                        <div className="req-info">
-                                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                                                <span className="req-type" style={{ background: 'rgba(157,0,255,0.1)', color: 'var(--neon-purple)', border: '1px solid currentColor', fontSize: '0.7rem', padding: '0.1rem 0.5rem' }}>{asm.status.toUpperCase()}</span>
-                                                <h4 className="req-title">{asm.title.toUpperCase()}</h4>
+                            <h3 className="glow-label">{selectedAssignment ? `SUBMISSIONS: ${selectedAssignment.title}` : 'ASSIGNMENT TERMINAL'}</h3>
+                            {selectedAssignment ? (
+                                <div style={{ marginTop: '2rem' }}>
+                                    <button onClick={() => setSelectedAssignment(null)} className="back-btn" style={{ marginBottom: '1.5rem', background: 'transparent', border: '1px solid var(--neon-purple)', color: 'var(--neon-purple)', padding: '0.4rem 0.8rem', cursor: 'pointer', fontSize: '0.7rem' }}>
+                                        <ChevronLeft size={14} /> BACK TO LIST
+                                    </button>
+                                    <div className="request-list">
+                                        {students.slice(0, 3).map(stu => (
+                                            <div key={stu.id} className="request-item" style={{ borderLeftColor: 'var(--neon-cyan)' }}>
+                                                <div className="req-info">
+                                                    <h4 className="req-title">{stu.name.toUpperCase()}</h4>
+                                                    <p style={{ color: 'var(--text-silver)' }}>SUBMITTED: 2026-04-05 • STATUS: Pending Review</p>
+                                                </div>
+                                                <div style={{ display: 'flex', gap: '1rem' }}>
+                                                    <button className="status-pill approved" style={{ cursor: 'pointer' }}>GRADE</button>
+                                                    <button className="icon-action-btn"><Download size={16} /></button>
+                                                </div>
                                             </div>
-                                            <p style={{ color: 'var(--text-silver)', marginTop: '0.4rem' }}>DUE DATE: {asm.dueDate} • SUBMISSIONS: {asm.submissions}/{asm.total}</p>
-                                        </div>
-                                        <div style={{ display: 'flex', gap: '1rem' }}>
-                                            <button className="icon-action-btn" title="View Submissions"><Users size={16} /></button>
-                                            <button className="icon-action-btn" title="Edit Assignment"><Edit size={16} /></button>
-                                            <button className="icon-action-btn" style={{ color: 'var(--neon-pink)' }} title="Delete"><XCircle size={16} /></button>
-                                        </div>
+                                        ))}
                                     </div>
-                                ))}
-                            </div>
+                                </div>
+                            ) : (
+                                <div className="request-list" style={{ marginTop: '2rem' }}>
+                                    {assignments.map(asm => (
+                                        <div key={asm.id} className="request-item" style={{ borderLeftColor: asm.status === 'Active' ? 'var(--neon-purple)' : 'var(--neon-cyan)' }}>
+                                            <div className="req-info">
+                                                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                                                    <span className="req-type" style={{ background: 'rgba(157,0,255,0.1)', color: 'var(--neon-purple)', border: '1px solid currentColor', fontSize: '0.7rem', padding: '0.1rem 0.5rem' }}>{asm.status.toUpperCase()}</span>
+                                                    <h4 className="req-title">{asm.title.toUpperCase()}</h4>
+                                                </div>
+                                                <p style={{ color: 'var(--text-silver)', marginTop: '0.4rem' }}>DUE DATE: {asm.dueDate} • SUBMISSIONS: {asm.submissions}/{asm.total}</p>
+                                            </div>
+                                            <div style={{ display: 'flex', gap: '1rem' }}>
+                                                <button className="icon-action-btn" title="View Submissions" onClick={() => setSelectedAssignment(asm)}><Users size={16} /></button>
+                                                <button className="icon-action-btn" title="Edit Assignment"><Edit size={16} /></button>
+                                                <button className="icon-action-btn" style={{ color: 'var(--neon-pink)' }} title="Delete"><XCircle size={16} /></button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </motion.div>
                     )}
 
@@ -207,9 +267,42 @@ const OnlineAttendance = () => {
                     {activeTab === 'performance' && (
                         <motion.div key="performance" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="info-box wide aesthetic-card">
                             <h3 className="glow-label">ACADEMIC PERFORMANCE INSIGHTS</h3>
-                            <p style={{ marginTop: '1rem', color: 'rgba(255,255,255,0.6)' }}>Performance analysis and data visualization are currently being processed in the background.</p>
-                            <div style={{ marginTop: '2rem', height: '100px', background: 'rgba(255,255,255,0.02)', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px dashed rgba(255,255,255,0.1)' }}>
-                                <p style={{ color: 'rgba(255,255,255,0.3)', letterSpacing: '2px' }}>LOADING NEURAL DATA...</p>
+                            
+                            <div className="stats-row" style={{ marginTop: '2rem', marginBottom: '3rem' }}>
+                                <div className="info-box" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                                    <p style={{ fontSize: '0.8rem', color: 'var(--text-silver)' }}>AVERAGE ATTENDANCE</p>
+                                    <h2 className="big-text" style={{ color: 'var(--neon-cyan)', fontSize: '2.5rem' }}>78.6%</h2>
+                                </div>
+                                <div className="info-box" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderTopColor: 'var(--neon-purple)' }}>
+                                    <p style={{ fontSize: '0.8rem', color: 'var(--text-silver)' }}>AVERAGE SCORE</p>
+                                    <h2 className="big-text" style={{ color: 'var(--neon-purple)', fontSize: '2.5rem' }}>83.0</h2>
+                                </div>
+                                <div className="info-box" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderTopColor: 'var(--neon-yellow)' }}>
+                                    <p style={{ fontSize: '0.8rem', color: 'var(--text-silver)' }}>BATCH RANK</p>
+                                    <h2 className="big-text" style={{ color: 'var(--neon-yellow)', fontSize: '2.5rem' }}>#08</h2>
+                                </div>
+                            </div>
+
+                            <div style={{ height: '350px', width: '100%', marginTop: '2rem' }}>
+                                <ResponsiveContainer>
+                                    <BarChart data={performanceData}>
+                                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                                        <XAxis dataKey="subject" stroke="rgba(255,255,255,0.5)" fontSize={12} />
+                                        <YAxis stroke="rgba(255,255,255,0.5)" fontSize={12} />
+                                        <Tooltip 
+                                            contentStyle={{ background: '#000', border: '1px solid var(--neon-cyan)', borderRadius: '8px' }}
+                                            itemStyle={{ color: 'var(--neon-cyan)' }}
+                                        />
+                                        <Bar dataKey="attendance" fill="var(--neon-cyan)" radius={[4, 4, 0, 0]} name="Attendance %" />
+                                        <Bar dataKey="score" fill="var(--neon-purple)" radius={[4, 4, 0, 0]} name="Test Score" />
+                                    </BarChart>
+                                </ResponsiveContainer>
+                            </div>
+
+                            <div style={{ marginTop: '3rem', display: 'flex', justifyContent: 'center' }}>
+                                <button className="glow-submit-btn" style={{ padding: '1rem 2rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                    <ExternalLink size={18} /> DOWNLOAD FULL ANALYTICS REPORT
+                                </button>
                             </div>
                         </motion.div>
                     )}

@@ -24,24 +24,32 @@ const seedData = async () => {
 
         // 2. HASH PASSWORD
         const salt = await bcrypt.genSalt(10);
-        const hashedPassword = await bcrypt.hash("password123", salt);
+        const studentPassword = await bcrypt.hash("password123", salt);
+        const generalPassword = await bcrypt.hash("password123", salt);
 
         // 3. SEED USERS
         const users = [
             { 
                 _id: new mongoose.Types.ObjectId("65f1a2b3c4d5e6f7a8b9c0d1"),
-                name: "Rishi Student", 
-                email: "student@uni.com", 
-                password: hashedPassword, 
+                name: "Rishika Chouhan", 
+                email: "rishika19@gmail.com", 
+                password: studentPassword, 
                 role: "student",
                 studentId: "STU001",
                 department: "AIML"
             },
             { 
+                _id: new mongoose.Types.ObjectId("65f1a2b3c4d5e6f7a8b9c0d5"),
+                name: "Rishika Admin", 
+                email: "rishikachouhan109@gmail.com", 
+                password: generalPassword, 
+                role: "admin"
+            },
+            { 
                 _id: new mongoose.Types.ObjectId("65f1a2b3c4d5e6f7a8b9c0d2"),
-                name: "Dr. Turing", 
-                email: "faculty@uni.com", 
-                password: hashedPassword,
+                name: "Ms Megha Chokhada", 
+                email: "megha.c@uniaccess.edu", 
+                password: generalPassword,
                 role: "faculty",
                 facultyId: "FAC001",
                 department: "Computer Science"
@@ -50,14 +58,14 @@ const seedData = async () => {
                 _id: new mongoose.Types.ObjectId("65f1a2b3c4d5e6f7a8b9c0d3"),
                 name: "Warden Smith", 
                 email: "warden@uni.com", 
-                password: hashedPassword,
+                password: generalPassword,
                 role: "warden"
             },
             { 
                 _id: new mongoose.Types.ObjectId("65f1a2b3c4d5e6f7a8b9c0d4"),
                 name: "Admin Master", 
                 email: "admin@uni.com", 
-                password: hashedPassword,
+                password: generalPassword,
                 role: "admin"
             }
         ];
@@ -66,11 +74,11 @@ const seedData = async () => {
 
         // 4. SEED ATTENDANCE
         const attendance = [
-            { userId: users[0]._id, subject: 'AI', status: 'Present', time: '10:00 AM', date: new Date('2026-04-01') },
-            { userId: users[0]._id, subject: 'ML', status: 'Present', time: '11:30 AM', date: new Date('2026-04-01') },
-            { userId: users[0]._id, subject: 'OS', status: 'Absent', time: '09:00 AM', date: new Date('2026-04-02') },
-            { userId: users[0]._id, subject: 'DBMS', status: 'Present', time: '02:00 PM', date: new Date('2026-04-02') },
-            { userId: users[0]._id, subject: 'CN', status: 'Present', time: '10:00 AM', date: new Date('2026-04-03') },
+            { userId: users[0]._id, subject: 'Natural Language Processing', status: 'Present', time: '10:00 AM', date: new Date('2026-04-01') },
+            { userId: users[0]._id, subject: 'Software Engineering', status: 'Present', time: '11:30 AM', date: new Date('2026-04-01') },
+            { userId: users[0]._id, subject: 'Introduction to Data Science', status: 'Absent', time: '09:00 AM', date: new Date('2026-04-02') },
+            { userId: users[0]._id, subject: 'Automata and Compiler Design', status: 'Present', time: '02:00 PM', date: new Date('2026-04-02') },
+            { userId: users[0]._id, subject: 'Japanese', status: 'Present', time: '10:00 AM', date: new Date('2026-04-03') },
         ];
         await Attendance.insertMany(attendance);
         console.log("📅 Attendance Seeded");
@@ -82,9 +90,9 @@ const seedData = async () => {
                 semester: 'Semester 1', 
                 gpa: 8.5, 
                 subjects: [
-                    { name: 'Mathematics', score: 88, credits: 4 },
-                    { name: 'Physics', score: 82, credits: 4 },
-                    { name: 'Programming', score: 90, credits: 3 }
+                    { name: 'Natural Language Processing', score: 88, credits: 4 },
+                    { name: 'Automata and Compiler Design', score: 82, credits: 4 },
+                    { name: 'Introduction to Data Science', score: 90, credits: 3 }
                 ] 
             },
             { 
@@ -92,9 +100,9 @@ const seedData = async () => {
                 semester: 'Semester 2', 
                 gpa: 8.8, 
                 subjects: [
-                    { name: 'Data Structures', score: 85, credits: 4 },
-                    { name: 'Digital Logic', score: 87, credits: 3 },
-                    { name: 'Ethics', score: 95, credits: 2 }
+                    { name: 'Software Engineering', score: 85, credits: 4 },
+                    { name: 'Japanese', score: 87, credits: 3 },
+                    { name: 'Scientific Aptitude', score: 95, credits: 2 }
                 ] 
             }
         ];
@@ -104,16 +112,16 @@ const seedData = async () => {
         // 6. SEED ASSIGNMENTS
         const assignments = [
             { 
-                title: "Neural Network Implementation", 
-                description: "Implement a backpropagation algorithm from scratch.", 
-                subject: "AI", 
+                title: "NLP Text Analysis Project", 
+                description: "Build a sentiment analysis tool using Python.", 
+                subject: "Natural Language Processing", 
                 dueDate: new Date('2026-04-15'), 
                 facultyId: users[1]._id 
             },
             { 
-                title: "Memory Management Simulation", 
-                description: "Simulate paging and segmentation in C++.", 
-                subject: "OS", 
+                title: "Compiler Optimization Lab", 
+                description: "Implement code optimization techniques.", 
+                subject: "Automata and Compiler Design", 
                 dueDate: new Date('2026-04-20'), 
                 facultyId: users[1]._id 
             }
@@ -124,7 +132,7 @@ const seedData = async () => {
         // 7. SEED NOTICES
         const notices = [
             { title: "Mid-Sem Schedule Released", content: "Examinations start April 15.", type: "urgent", author: "Exam Cell" },
-            { title: "AI Hackathon", content: "Register by April 5.", type: "event", author: "Admin" }
+            { title: "NLP & Data Science Workshop", content: "Register by April 5.", type: "event", author: "Admin" }
         ];
         await Notice.insertMany(notices);
         console.log("📢 Notices Seeded");

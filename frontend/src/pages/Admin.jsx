@@ -40,27 +40,27 @@ export default function Admin() {
                 
                 if (requests.length === 0) {
                     requests = [
-                        { _id: '1', title: 'Digital Library Access', type: 'document', description: 'Student requesting remote access to IEEE journals.', status: 'pending', userId: { name: 'Rishi Student' }, createdAt: new Date() },
-                        { _id: '2', title: 'Summer Internship NOC', type: 'internship', description: 'Application for NOC to join Microsoft Research.', status: 'approved', userId: { name: 'Alice Smith' }, createdAt: new Date() },
+                        { _id: '1', title: 'Digital Library Access', type: 'document', description: 'Student requesting remote access to IEEE journals.', status: 'pending', userId: { name: 'Rishika Chouhan' }, createdAt: new Date() },
+                        { _id: '2', title: 'Summer Internship NOC', type: 'internship', description: 'Application for NOC to join Microsoft Research.', status: 'approved', userId: { name: 'Kritika Kushwah' }, createdAt: new Date() },
                         { _id: '3', title: 'Server Maintenance', type: 'maintenance', description: 'Scheduled backup for the university main database.', status: 'pending', userId: { name: 'System Admin' }, createdAt: new Date() },
-                        { _id: '4', title: 'Weekend Home Visit', type: 'gate', description: 'Requesting permission to visit home in Delhi this weekend.', userId: { name: 'Bob Johnson' }, status: 'pending', createdAt: new Date() },
-                        { _id: '5', title: 'Late Night Entry', type: 'gate', description: 'Returning from late night coaching class at 10 PM.', userId: { name: 'Charlie Brown' }, status: 'pending', createdAt: new Date() },
-                        { _id: '6', title: 'Duty Leave for Sports', type: 'duty_leave', description: 'Participating in inter-university cricket tournament.', userId: { name: 'David Wilson' }, status: 'pending', createdAt: new Date() },
+                        { _id: '4', title: 'Weekend Home Visit', type: 'gate', description: 'Requesting permission to visit home in Delhi this weekend.', userId: { name: 'Shagun Bhadouria' }, status: 'pending', createdAt: new Date() },
+                        { _id: '5', title: 'Late Night Entry', type: 'gate', description: 'Returning from late night coaching class at 10 PM.', userId: { name: 'Khushi Verma' }, status: 'pending', createdAt: new Date() },
+                        { _id: '6', title: 'Duty Leave for Sports', type: 'duty_leave', description: 'Participating in inter-university cricket tournament.', userId: { name: 'Poorva Pancholi' }, status: 'pending', createdAt: new Date() },
                     ];
                 }
                 setData(requests);
             } else if (activeTab === 'users') {
                 setUsers([
-                    { _id: '1', name: 'Rishi Student', email: 'student@uni.com', role: 'student', dept: 'AIML', status: 'Active' },
-                    { _id: '2', name: 'Dr. Turing', email: 'faculty@uni.com', role: 'faculty', dept: 'Computer Science', status: 'Active' },
+                    { _id: '1', name: 'Rishika Chouhan', email: 'rishika@uni.com', role: 'student', dept: 'AIML', status: 'Active' },
+                    { _id: '2', name: 'Ms Megha Chokhada', email: 'megha.c@uniaccess.edu', role: 'faculty', dept: 'Computer Science', status: 'Active' },
                     { _id: '3', name: 'Warden Smith', email: 'warden@uni.com', role: 'warden', dept: 'Hostel Block A', status: 'On Leave' },
                     { _id: '4', name: 'Admin Khushi', email: 'khushi@uni.com', role: 'admin', dept: 'Central Command', status: 'Active' },
                 ]);
             } else if (activeTab === 'finance') {
                 setFinance([
-                    { _id: '1', title: 'Semester Tuition Fee', amount: '₹1,25,000', status: 'Processed', date: '2026-04-01', user: 'Rishi Student' },
-                    { _id: '2', title: 'Hostel & Mess Fee', amount: '₹45,000', status: 'Pending', date: '2026-04-03', user: 'Alice Smith' },
-                    { _id: '3', title: 'Examination Fee', amount: '₹2,500', status: 'Processed', date: '2026-04-04', user: 'Bob Johnson' },
+                    { _id: '1', title: 'Semester Tuition Fee', amount: '₹1,25,000', status: 'Processed', date: '2026-04-01', user: 'Rishika Chouhan' },
+                    { _id: '2', title: 'Hostel & Mess Fee', amount: '₹45,000', status: 'Pending', date: '2026-04-03', user: 'Kritika Kushwah' },
+                    { _id: '3', title: 'Examination Fee', amount: '₹2,500', status: 'Processed', date: '2026-04-04', user: 'Shagun Bhadouria' },
                     { _id: '4', title: 'Library Resource Grant', amount: '₹1.5L', status: 'Approved', date: '2026-03-28', user: 'Central Lib' },
                     { _id: '5', title: 'Lab Equipment Procurement', amount: '₹8.9L', status: 'Processed', date: '2026-03-25', user: 'Science Dept' },
                     { _id: '6', title: 'Student Scholarship', amount: '₹50,000', status: 'Pending', date: '2026-04-02', user: 'David Wilson' },
@@ -78,12 +78,12 @@ export default function Admin() {
             console.error("Fetch Error:", err);
             if (activeTab === 'missions') {
                 setData([
-                    { _id: '1', title: 'Digital Library Access', type: 'document', description: 'Student requesting remote access to IEEE journals.', status: 'pending', userId: { name: 'Rishi Student' }, createdAt: new Date() },
-                    { _id: '2', title: 'Summer Internship NOC', type: 'internship', description: 'Application for NOC to join Microsoft Research.', status: 'approved', userId: { name: 'Alice Smith' }, createdAt: new Date() },
+                    { _id: '1', title: 'Digital Library Access', type: 'document', description: 'Student requesting remote access to IEEE journals.', status: 'pending', userId: { name: 'Rishika Chouhan' }, createdAt: new Date() },
+                    { _id: '2', title: 'Summer Internship NOC', type: 'internship', description: 'Application for NOC to join Microsoft Research.', status: 'approved', userId: { name: 'Kritika Kushwah' }, createdAt: new Date() },
                     { _id: '3', title: 'Server Maintenance', type: 'maintenance', description: 'Scheduled backup for the university main database.', status: 'pending', userId: { name: 'System Admin' }, createdAt: new Date() },
-                    { _id: '4', title: 'Weekend Home Visit', type: 'gate', description: 'Requesting permission to visit home in Delhi this weekend.', userId: { name: 'Bob Johnson' }, status: 'pending', createdAt: new Date() },
-                    { _id: '5', title: 'Late Night Entry', type: 'gate', description: 'Returning from late night coaching class at 10 PM.', userId: { name: 'Charlie Brown' }, status: 'pending', createdAt: new Date() },
-                    { _id: '6', title: 'Duty Leave for Sports', type: 'duty_leave', description: 'Participating in inter-university cricket tournament.', userId: { name: 'David Wilson' }, status: 'pending', createdAt: new Date() },
+                    { _id: '4', title: 'Weekend Home Visit', type: 'gate', description: 'Requesting permission to visit home in Delhi this weekend.', userId: { name: 'Shagun Bhadouria' }, status: 'pending', createdAt: new Date() },
+                    { _id: '5', title: 'Late Night Entry', type: 'gate', description: 'Returning from late night coaching class at 10 PM.', userId: { name: 'Khushi Verma' }, status: 'pending', createdAt: new Date() },
+                    { _id: '6', title: 'Duty Leave for Sports', type: 'duty_leave', description: 'Participating in inter-university cricket tournament.', userId: { name: 'Poorva Pancholi' }, status: 'pending', createdAt: new Date() },
                 ]);
             }
         } finally {
@@ -92,10 +92,10 @@ export default function Admin() {
     };
 
     const updateStatus = async (id, status) => {
-        try {
-            await axios.patch(`http://127.0.0.1:5000/api/requests/${id}/status`, 
-                { status, comment: "Processed by SYSTEM ADMIN" }, 
-                { headers: { "x-auth-token": token } }
+          try {
+              await axios.patch(`http://127.0.0.1:5000/api/requests/${id}/status`, 
+                  { status, comment: "Processed by SYSTEM ADMIN" }, 
+                  { headers: { "x-auth-token": token } }
             );
             alert(`Request ${status.toUpperCase()}!`);
             fetchData();

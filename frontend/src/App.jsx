@@ -21,6 +21,7 @@ import Syllabus from './pages/syllabus';
 import Internships from './pages/Internship';
 import Admin from './pages/Admin';
 import Profile from './pages/profile';
+import ProtectedRoute from './components/ProtectedRoute';
 import './App.css';
 
 function App() {
@@ -29,25 +30,27 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/dashboard" element={<Dashboard />} /> 
-        <Route path="/ai" element={<AIBot />} />
-        <Route path="/request" element={<RequestPage />} />
-        <Route path="/notice" element={<Notice />} />
-        <Route path="/attendance" element={<Attendance />} />
-        <Route path="/online-attendance" element={<OnlineAttendance />} />
-        <Route path="/exams" element={<Exams />} />
-        <Route path="/results" element={<Results />} />
-        <Route path="/fees" element={<Fees />} />
-        <Route path="/feedback" element={<Feedback />} />
-        <Route path="/warden" element={<Warden />} />
-        <Route path="/university" element={<UniversityDetails />} />
-        <Route path="/events" element={<Events />} />
-        <Route path="/faculty-list" element={<FacultyList />} />
-        <Route path="/placements" element={<Placements />} />
-        <Route path="/syllabus" element={<Syllabus />} />
-        <Route path="/internship" element={<Internships />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/profile" element={<Profile />} />
+        
+        {/* Protected Routes */}
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} /> 
+        <Route path="/ai" element={<ProtectedRoute><AIBot /></ProtectedRoute>} />
+        <Route path="/request" element={<ProtectedRoute><RequestPage /></ProtectedRoute>} />
+        <Route path="/notice" element={<ProtectedRoute><Notice /></ProtectedRoute>} />
+        <Route path="/attendance" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
+        <Route path="/online-attendance" element={<ProtectedRoute><OnlineAttendance /></ProtectedRoute>} />
+        <Route path="/exams" element={<ProtectedRoute><Exams /></ProtectedRoute>} />
+        <Route path="/results" element={<ProtectedRoute><Results /></ProtectedRoute>} />
+        <Route path="/fees" element={<ProtectedRoute><Fees /></ProtectedRoute>} />
+        <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
+        <Route path="/warden" element={<ProtectedRoute><Warden /></ProtectedRoute>} />
+        <Route path="/university" element={<ProtectedRoute><UniversityDetails /></ProtectedRoute>} />
+        <Route path="/events" element={<ProtectedRoute><Events /></ProtectedRoute>} />
+        <Route path="/faculty-list" element={<ProtectedRoute><FacultyList /></ProtectedRoute>} />
+        <Route path="/placements" element={<ProtectedRoute><Placements /></ProtectedRoute>} />
+        <Route path="/syllabus" element={<ProtectedRoute><Syllabus /></ProtectedRoute>} />
+        <Route path="/internship" element={<ProtectedRoute><Internships /></ProtectedRoute>} />
+        <Route path="/admin" element={<ProtectedRoute><Admin /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
       </Routes>
     </Router>
   );

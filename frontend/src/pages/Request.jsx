@@ -46,9 +46,9 @@ export default function Request() {
             console.error("Fetch Error:", err);
             // Dummy requests for warden if fetch fails - strictly hostel related
             setRequests([
-                { _id: '1', title: 'Weekend Home Visit', type: 'gate', description: 'Requesting permission to visit home in Delhi this weekend.', userId: { name: 'Rishi Student' }, status: 'pending' },
-                { _id: '2', title: 'Late Night Entry', type: 'gate', description: 'Returning from late night coaching class at 10 PM.', userId: { name: 'Alice Smith' }, status: 'pending' },
-                { _id: '3', title: 'Room Maintenance', type: 'hostel', description: 'Ceiling fan is making noise in room A-201.', userId: { name: 'Bob Johnson' }, status: 'pending' },
+                { _id: '1', title: 'Weekend Home Visit', type: 'gate', description: 'Requesting permission to visit home in Delhi this weekend.', userId: { name: 'Rishika Chouhan' }, status: 'pending' },
+                { _id: '2', title: 'Late Night Entry', type: 'gate', description: 'Returning from late night coaching class at 10 PM.', userId: { name: 'Kritika Kushwah' }, status: 'pending' },
+                { _id: '3', title: 'Room Maintenance', type: 'hostel', description: 'Ceiling fan is making noise in room A-201.', userId: { name: 'Shagun Bhadouria' }, status: 'pending' },
             ]);
         } finally {
             setLoading(false);

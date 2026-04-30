@@ -35,13 +35,13 @@ const Attendance = () => {
             // If no data, provide dummy data
             if (data.length === 0) {
                 data = [
-                    { subject: 'Artificial Intelligence', status: 'Present', date: '2026-04-01' },
-                    { subject: 'Artificial Intelligence', status: 'Present', date: '2026-04-02' },
-                    { subject: 'Artificial Intelligence', status: 'Absent', date: '2026-04-03' },
-                    { subject: 'Machine Learning', status: 'Present', date: '2026-04-01' },
-                    { subject: 'Machine Learning', status: 'Present', date: '2026-04-02' },
-                    { subject: 'Operating Systems', status: 'Present', date: '2026-04-01' },
-                    { subject: 'Database Management', status: 'Absent', date: '2026-04-01' },
+                    { subject: 'Natural Language Processing', status: 'Present', date: '2026-04-01' },
+                    { subject: 'Natural Language Processing', status: 'Present', date: '2026-04-02' },
+                    { subject: 'Natural Language Processing', status: 'Absent', date: '2026-04-03' },
+                    { subject: 'Automata and Compiler Design', status: 'Present', date: '2026-04-01' },
+                    { subject: 'Automata and Compiler Design', status: 'Present', date: '2026-04-02' },
+                    { subject: 'Introduction to Data Science', status: 'Present', date: '2026-04-01' },
+                    { subject: 'Software Engineering', status: 'Absent', date: '2026-04-01' },
                 ];
             }
 
@@ -66,11 +66,11 @@ const Attendance = () => {
             console.error("❌ Attendance Fetch Error:", err);
             // Fallback dummy data
             const dummyData = [
-                { subject: 'Artificial Intelligence', percentage: 85, attended: 17, total: 20, status: 'On Track' },
-                { subject: 'Machine Learning', percentage: 70, attended: 14, total: 20, status: 'Low' },
-                { subject: 'Operating Systems', percentage: 90, attended: 18, total: 20, status: 'On Track' },
-                { subject: 'Database Management', percentage: 75, attended: 15, total: 20, status: 'On Track' },
-                { subject: 'Computer Networks', percentage: 65, attended: 13, total: 20, status: 'Low' },
+                { subject: 'Natural Language Processing', percentage: 85, attended: 17, total: 20, status: 'On Track' },
+                { subject: 'Automata and Compiler Design', percentage: 70, attended: 14, total: 20, status: 'Low' },
+                { subject: 'Introduction to Data Science', percentage: 90, attended: 18, total: 20, status: 'On Track' },
+                { subject: 'Software Engineering', percentage: 75, attended: 15, total: 20, status: 'On Track' },
+                { subject: 'Japanese', percentage: 65, attended: 13, total: 20, status: 'Low' },
             ];
             setAttendanceData(dummyData);
         } finally {

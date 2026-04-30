@@ -39,9 +39,9 @@ const Warden = () => {
             console.error("Fetch Error:", err);
             // Dummy requests if fetch fails
             setRequests([
-                { _id: '1', title: 'Weekend Leave', type: 'gate', description: 'Going home for weekend', userId: { name: 'Rishi Student' }, createdAt: new Date() },
-                { _id: '2', title: 'Late Entry', type: 'gate', description: 'Returning from coaching late', userId: { name: 'Alice Smith' }, createdAt: new Date() },
-                { _id: '3', title: 'Fan Repair', type: 'hostel', description: 'Ceiling fan is making noise in room A-201', userId: { name: 'Bob Johnson' }, createdAt: new Date() },
+                { _id: '1', title: 'Weekend Leave', type: 'gate', description: 'Going home for weekend', userId: { name: 'Rishika Chouhan' }, createdAt: new Date() },
+                { _id: '2', title: 'Late Entry', type: 'gate', description: 'Returning from coaching late', userId: { name: 'Kritika Kushwah' }, createdAt: new Date() },
+                { _id: '3', title: 'Fan Repair', type: 'hostel', description: 'Ceiling fan is making noise in room A-201', userId: { name: 'Shagun Bhadouria' }, createdAt: new Date() },
             ]);
         } finally {
             setLoading(false);
@@ -62,43 +62,43 @@ const Warden = () => {
     };
 
     const [students] = useState([
-        { id: '101', name: 'Rishi Student', room: 'A-201', status: 'IN', phone: '+91 9988776655' },
-        { id: '102', name: 'Alice Smith', room: 'B-105', status: 'OUT', phone: '+91 9988776656' },
-        { id: '103', name: 'Bob Johnson', room: 'A-302', status: 'IN', phone: '+91 9988776657' },
-        { id: '104', name: 'Aditya Kumar', room: 'B-106', status: 'IN', phone: '+91 9988776658' },
-        { id: '105', name: 'Sneha Gupta', room: 'C-302', status: 'IN', phone: '+91 9988776659' },
-        { id: '106', name: 'Rahul Verma', room: 'A-204', status: 'OUT', phone: '+91 9988776660' },
+        { id: '101', name: 'Rishika Chouhan', room: 'A-201', status: 'IN', phone: '+91 9988776655' },
+        { id: '102', name: 'Kritika Kushwah', room: 'B-105', status: 'OUT', phone: '+91 9988776656' },
+        { id: '103', name: 'Shagun Bhadouria', room: 'A-302', status: 'IN', phone: '+91 9988776657' },
+        { id: '104', name: 'Khushi Verma', room: 'B-106', status: 'IN', phone: '+91 9988776658' },
+        { id: '105', name: 'Poorva Pancholi', room: 'C-302', status: 'IN', phone: '+91 9988776659' },
+        { id: '106', name: 'Siddharth Toshniwal', room: 'A-204', status: 'OUT', phone: '+91 9988776660' },
         { id: '107', name: 'Priya Sharma', room: 'B-108', status: 'IN', phone: '+91 9988776661' },
         { id: '108', name: 'Vikram Singh', room: 'C-305', status: 'OUT', phone: '+91 9988776662' },
     ]);
 
     const [rooms] = useState([
         { wing: 'A', rooms: [
-            { no: '201', status: 'Occupied', student: 'Rishi' }, 
+            { no: '201', status: 'Occupied', student: 'Rishika' }, 
             { no: '202', status: 'Available', student: '-' }, 
             { no: '203', status: 'Maintenance', student: '-' },
-            { no: '204', status: 'Occupied', student: 'Rahul' }
+            { no: '204', status: 'Occupied', student: 'Siddharth' }
         ] },
         { wing: 'B', rooms: [
-            { no: '105', status: 'Occupied', student: 'Alice' }, 
-            { no: '106', status: 'Occupied', student: 'Aditya' }, 
+            { no: '105', status: 'Occupied', student: 'Kritika' }, 
+            { no: '106', status: 'Occupied', student: 'Khushi' }, 
             { no: '107', status: 'Available', student: '-' },
             { no: '108', status: 'Occupied', student: 'Priya' }
         ] },
         { wing: 'C', rooms: [
             { no: '301', status: 'Available', student: '-' }, 
-            { no: '302', status: 'Occupied', student: 'Sneha' },
+            { no: '302', status: 'Occupied', student: 'Poorva' },
             { no: '305', status: 'Occupied', student: 'Vikram' }
         ] },
     ]);
 
     const [logs] = useState([
-        { id: 1, student: 'Alice Smith', room: 'B-105', type: 'EXIT', time: '04:00 PM', date: '2026-04-03' },
-        { id: 2, student: 'Rishi Student', room: 'A-201', type: 'ENTRY', time: '08:30 PM', date: '2026-04-03' },
-        { id: 3, student: 'Bob Johnson', room: 'A-302', type: 'ENTRY', time: '07:45 PM', date: '2026-04-03' },
-        { id: 4, student: 'Aditya Kumar', room: 'B-106', type: 'ENTRY', time: '09:00 PM', date: '2026-04-03' },
-        { id: 5, student: 'Sneha Gupta', room: 'C-302', type: 'ENTRY', time: '08:15 PM', date: '2026-04-03' },
-        { id: 6, student: 'Rahul Verma', room: 'A-204', type: 'EXIT', time: '05:30 PM', date: '2026-04-03' },
+        { id: 1, student: 'Kritika Kushwah', room: 'B-105', type: 'EXIT', time: '04:00 PM', date: '2026-04-03' },
+        { id: 2, student: 'Rishika Chouhan', room: 'A-201', type: 'ENTRY', time: '08:30 PM', date: '2026-04-03' },
+        { id: 3, student: 'Shagun Bhadouria', room: 'A-302', type: 'ENTRY', time: '07:45 PM', date: '2026-04-03' },
+        { id: 4, student: 'Khushi Verma', room: 'B-106', type: 'ENTRY', time: '09:00 PM', date: '2026-04-03' },
+        { id: 5, student: 'Poorva Pancholi', room: 'C-302', type: 'ENTRY', time: '08:15 PM', date: '2026-04-03' },
+        { id: 6, student: 'Siddharth Toshniwal', room: 'A-204', type: 'EXIT', time: '05:30 PM', date: '2026-04-03' },
         { id: 7, student: 'Priya Sharma', room: 'B-108', type: 'ENTRY', time: '07:00 PM', date: '2026-04-03' },
         { id: 8, student: 'Vikram Singh', room: 'C-305', type: 'EXIT', time: '06:00 PM', date: '2026-04-03' },
     ]);

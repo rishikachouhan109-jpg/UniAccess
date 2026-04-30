@@ -31,10 +31,10 @@ const UniversityDetails = () => {
                 <div className="info-box wide aesthetic-card" style={{ marginTop: '3rem', position: 'relative' }}>
                     <div style={{ display: 'flex', gap: '3rem', alignItems: 'center', flexWrap: 'wrap' }}>
                         <div style={{ flex: 1, minWidth: '300px' }}>
-                            <h2 style={{ fontSize: '2.5rem', color: '#fff', marginBottom: '1.5rem' }}>Global Excellence in <span className="neon-text">AIML</span></h2>
+                            <h2 style={{ fontSize: '2.5rem', color: '#fff', marginBottom: '1.5rem' }}>Global Excellence in <span className="neon-text">Computer Science</span></h2>
                             <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: 'var(--text-silver)' }}>
-                                Founded in 2020, UniAccess Institute has pioneered the integration of Artificial Intelligence in higher education. 
-                                Our mission is to build the next generation of neural architects and data scientists.
+                                Founded in 2020, UniAccess Institute has pioneered the integration of advanced technology in higher education. 
+                                Our mission is to build the next generation of engineers, linguists, and data scientists.
                             </p>
                             <div style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}><MapPin color="var(--neon-cyan)" /> Knowledge City, Tech Sector-99, Digital State</div>
@@ -58,7 +58,7 @@ const UniversityDetails = () => {
                             <Award size={32} color="var(--neon-purple)" />
                             <h4>Accreditation</h4>
                         </div>
-                        <p>Grade A++ by Neural Assessment Council. Top 10 in AI Research rankings worldwide.</p>
+                        <p>Grade A++ by Academic Assessment Council. Top 10 in Research rankings worldwide.</p>
                     </div>
                     <div className="feature-card aesthetic-card" style={{ borderTop: '3px solid var(--neon-cyan)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>

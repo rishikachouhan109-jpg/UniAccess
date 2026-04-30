@@ -10,10 +10,14 @@ Content-Type: application/json
 }
 
 ### Login User
-POST http://127.0.0.1:5000/api/auth/login
+POST http://localhost:5000/api/auth/login
 Content-Type: application/json
 
 {
-    "email": "rishikachouhan109@gmail.com",
+    "email": "student@uni.com",
     "password": "password123"
 }
+
+###
+GET http://localhost:5000/api/requests
+x-auth-token: YOUR_TOKEN_HERE

@@ -17,40 +17,40 @@ export default function Syllabus() {
 
     const syllabusData = [
         {
-            subject: "Artificial Intelligence",
-            id: "CS-AI-401",
+            subject: "Natural Language Processing",
+            id: "CS-NLP-401",
             units: [
-                { title: "Unit 1: Introduction", topics: ["AI Problems", "State Space Search", "BFS/DFS", "Heuristic Search"], resources: ["PDF Notes", "Video Lecture"] },
-                { title: "Unit 2: Knowledge Representation", topics: ["Propositional Logic", "First Order Logic", "Resolution", "Semantic Nets"], resources: ["Unit 2 Slides"] },
-                { title: "Unit 3: Probabilistic Reasoning", topics: ["Probability Theory", "Bayes Theorem", "Bayesian Networks"], resources: ["Solved Problems"] },
-                { title: "Unit 4: Learning", topics: ["Decision Trees", "Neural Networks basics", "Genetic Algorithms"], resources: ["Implementation Guide"] },
-                { title: "Unit 5: Advanced Topics", topics: ["NLP", "Robotics", "Expert Systems basics"], resources: ["Future of AI Doc"] }
+                { title: "Unit 1: Introduction", topics: ["Language Models", "Word Embeddings", "Tokenization", "N-grams"], resources: ["NLP Basics PDF", "Video Lecture"] },
+                { title: "Unit 2: Syntactic Analysis", topics: ["Part of Speech Tagging", "Dependency Parsing", "Constituency Parsing"], resources: ["Parsing Slides"] },
+                { title: "Unit 3: Semantic Analysis", topics: ["Named Entity Recognition", "Word Sense Disambiguation", "Topic Modeling"], resources: ["NER Guide"] },
+                { title: "Unit 4: Sequence Models", topics: ["RNNs", "LSTMs", "Transformers", "Attention Mechanism"], resources: ["Transformers Doc"] },
+                { title: "Unit 5: Applications", topics: ["Machine Translation", "Question Answering", "Summarization"], resources: ["Deployment Guide"] }
             ],
             color: 'var(--neon-cyan)',
             progress: 85
         },
         {
-            subject: "Machine Learning",
-            id: "CS-ML-402",
+            subject: "Automata and Compiler Design",
+            id: "CS-ACD-402",
             units: [
-                { title: "Unit 1: Fundamentals", topics: ["Supervised vs Unsupervised", "Bias-Variance tradeoff"], resources: ["Intro PDF"] },
-                { title: "Unit 2: Regression", topics: ["Linear Regression", "Polynomial Regression", "Regularization"], resources: ["Maths Ref"] },
-                { title: "Unit 3: Classification", topics: ["Logistic Regression", "SVM", "KNN", "Random Forest"], resources: ["Code Samples"] },
-                { title: "Unit 4: Clustering", topics: ["K-Means", "Hierarchical Clustering", "PCA"], resources: ["Algorithm Analysis"] },
-                { title: "Unit 5: Deep Learning Intro", topics: ["CNN basics", "RNN basics", "Optimization"], resources: ["Neural Grid Link"] }
+                { title: "Unit 1: Finite Automata", topics: ["DFA", "NFA", "Regular Expressions", "Pumping Lemma"], resources: ["Automata Intro"] },
+                { title: "Unit 2: Context Free Grammars", topics: ["CFG", "Pushdown Automata", "Ambiguity"], resources: ["Grammar PDF"] },
+                { title: "Unit 3: Lexical & Syntax Analysis", topics: ["Lexical Analyzer", "LL Parsing", "LR Parsing"], resources: ["Compiler Construction"] },
+                { title: "Unit 4: Semantic Analysis", topics: ["Syntax Directed Translation", "Symbol Tables", "Type Checking"], resources: ["Code Gen Guide"] },
+                { title: "Unit 5: Code Optimization", topics: ["Data Flow Analysis", "Register Allocation", "Loop Optimization"], resources: ["Optimization Slides"] }
             ],
             color: 'var(--neon-purple)',
             progress: 60
         },
         {
-            subject: "Operating Systems",
-            id: "CS-OS-403",
+            subject: "Introduction to Data Science",
+            id: "CS-IDS-403",
             units: [
-                { title: "Unit 1: Processes", topics: ["Process states", "Scheduling", "Threads"], resources: ["Lecture Notes"] },
-                { title: "Unit 2: Deadlocks", topics: ["Prevention", "Avoidance", "Bankers Algorithm"], resources: ["Unit 2 Doc"] },
-                { title: "Unit 3: Memory", topics: ["Memory Management", "Paging", "Segmentation", "Virtual Memory"], resources: ["Visual Guide"] },
-                { title: "Unit 4: Storage", topics: ["Disk scheduling", "Directory structure"], resources: ["Storage PDF"] },
-                { title: "Unit 5: Security", topics: ["Protection mechanisms", "Encryption"], resources: ["Security Brief"] }
+                { title: "Unit 1: Data Exploration", topics: ["EDA", "Data Cleaning", "Visualization", "Statistics"], resources: ["Data Prep PDF"] },
+                { title: "Unit 2: Probability & Stats", topics: ["Hypothesis Testing", "Probability Distributions", "Sampling"], resources: ["Stats Ref"] },
+                { title: "Unit 3: Machine Learning basics", topics: ["Linear Regression", "Logistic Regression", "Decision Trees"], resources: ["ML Models Doc"] },
+                { title: "Unit 4: Big Data", topics: ["Hadoop", "Spark", "NoSQL Databases"], resources: ["Big Data Guide"] },
+                { title: "Unit 5: Ethics & Visualization", topics: ["Data Ethics", "Tableau", "Power BI", "Dashboards"], resources: ["Visualization Brief"] }
             ],
             color: 'var(--neon-pink)',
             progress: 45

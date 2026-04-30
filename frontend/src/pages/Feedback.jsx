@@ -20,18 +20,18 @@ const Feedback = () => {
     const [rating, setStarRating] = useState(0);
     const [comment, setComment] = useState('');
     const [pastFeedback, setPastFeedback] = useState([
-        { id: 101, faculty: 'Dr. Alan Turing', rating: 5, comment: 'Excellent teaching style, very clear concepts.', date: '2026-03-15' },
-        { id: 102, faculty: 'Prof. Grace Hopper', rating: 4, comment: 'Good practical examples, but pace is a bit fast.', date: '2026-03-20' },
-        { id: 103, faculty: 'Dr. John von Neumann', rating: 5, comment: 'Very helpful during lab sessions.', date: '2026-03-25' },
+        { id: 101, faculty: 'Ms Megha Chokhada', rating: 5, comment: 'Excellent teaching style, very clear concepts.', date: '2026-03-15' },
+        { id: 102, faculty: 'Ms Yogita Barse', rating: 4, comment: 'Good practical examples, but pace is a bit fast.', date: '2026-03-20' },
+        { id: 103, faculty: 'Ms Pratibha Singh Tomar', rating: 5, comment: 'Very helpful during lab sessions.', date: '2026-03-25' },
     ]);
 
     useEffect(() => {
         // Mocking faculty data fetch
         setFaculty([
-            { id: 1, name: 'Dr. Alan Turing', subject: 'Artificial Intelligence', dept: 'CS' },
-            { id: 2, name: 'Prof. Grace Hopper', subject: 'Machine Learning', dept: 'CS' },
-            { id: 3, name: 'Dr. John von Neumann', subject: 'Operating Systems', dept: 'IT' },
-            { id: 4, name: 'Dr. Ada Lovelace', subject: 'Algorithm Analysis', dept: 'CS' },
+            { id: 1, name: 'Ms Megha Chokhada', subject: 'Natural Language Processing', dept: 'CS' },
+            { id: 2, name: 'Ms Yogita Barse', subject: 'Automata and Compiler Design', dept: 'CS' },
+            { id: 3, name: 'Ms Pratibha Singh Tomar', subject: 'Introduction to Data Science', dept: 'IT' },
+            { id: 4, name: 'Mr Nayan Kumar Yadav', subject: 'Software Engineering', dept: 'CS' },
         ]);
     }, []);
 

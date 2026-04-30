@@ -8,12 +8,15 @@ import './Dashboard.css';
 const FacultyList = () => {
     const navigate = useNavigate();
     const [faculty] = useState([
-        { id: 1, name: 'Dr. Alan Turing', subject: 'Artificial Intelligence', email: 'alan.t@uniaccess.edu', rating: 4.9, avatar: 'AT' },
-        { id: 2, name: 'Prof. Grace Hopper', subject: 'Compiler Design', email: 'grace.h@uniaccess.edu', rating: 4.8, avatar: 'GH' },
-        { id: 3, name: 'Dr. John von Neumann', subject: 'Computer Architecture', email: 'john.v@uniaccess.edu', rating: 5.0, avatar: 'JN' },
-        { id: 4, name: 'Dr. Ada Lovelace', subject: 'Algorithm Analysis', email: 'ada.l@uniaccess.edu', rating: 4.9, avatar: 'AL' },
-        { id: 5, name: 'Dr. Claude Shannon', subject: 'Information Theory', email: 'claude.s@uniaccess.edu', rating: 4.7, avatar: 'CS' },
-        { id: 6, name: 'Prof. Donald Knuth', subject: 'Data Structures', email: 'donald.k@uniaccess.edu', rating: 5.0, avatar: 'DK' },
+        { id: 1, name: 'Ms Megha Chokhada', subject: 'Natural Language Processing', email: 'megha.c@uniaccess.edu', rating: 4.9, avatar: 'MC' },
+        { id: 2, name: 'Ms Yogita Barse', subject: 'Automata and Compiler Design', email: 'yogita.b@uniaccess.edu', rating: 4.8, avatar: 'YB' },
+        { id: 3, name: 'Ms Pratibha Singh Tomar', subject: 'Introduction to Data Science', email: 'pratibha.s@uniaccess.edu', rating: 5.0, avatar: 'PT' },
+        { id: 4, name: 'Mr Nayan Kumar Yadav', subject: 'Software Engineering', email: 'nayan.k@uniaccess.edu', rating: 4.9, avatar: 'NY' },
+        { id: 5, name: 'Ms Sneha Modak', subject: 'Japanese', email: 'sneha.m@uniaccess.edu', rating: 4.7, avatar: 'SM' },
+        { id: 6, name: 'Ms Amit Kaur', subject: 'French', email: 'amit.k@uniaccess.edu', rating: 5.0, avatar: 'AK' },
+        { id: 7, name: 'Ms Akansha Jatav', subject: 'Scientific Aptitude', email: 'akansha.j@uniaccess.edu', rating: 4.8, avatar: 'AJ' },
+        { id: 8, name: 'Mr Shubham Kanungo', subject: 'Intellectual Property Rights', email: 'shubham.k@uniaccess.edu', rating: 4.9, avatar: 'SK' },
+        { id: 9, name: 'Ms Pratibha Singh Tomar', subject: 'Data Analytics using Tools (Power BI)', email: 'pratibha.t@uniaccess.edu', rating: 4.9, avatar: 'PT' },
     ]);
 
     const [searchTerm, setSearchTerm] = useState('');

@@ -1,19 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Eye, EyeOff, LogIn, Mail, Lock, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import './login.css';
 
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
+    const [successMsg, setSuccessMsg] = useState('');
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // handle success messages from signup
+    useEffect(() => {
+        if (location.state?.message) {
+            setSuccessMsg(location.state.message);
+            window.history.replaceState({}, document.title);
+        }
+    }, [location]);
 
     const handleLogin = async (e) => {
         e.preventDefault();
         setError('');
+        setSuccessMsg('');
         setLoading(true);
 
         try {
@@ -28,7 +41,7 @@ const Login = () => {
             }
         } catch (err) {
             console.error("Login Error", err);
-            setError(err.response?.data?.error || "Login failed! Please check your credentials.");
+            setError(err.response?.data?.error || "Neural Link Failed: Invalid Credentials.");
         } finally {
             setLoading(false);
         }
@@ -38,45 +51,107 @@ const Login = () => {
         <div className="auth-container">
             <div className="login-box">
                 <div className="auth-header">
+                    <div className="auth-logo">
+                        <ShieldCheck size={40} color="var(--neon-cyan)" />
+                    </div>
                     <h1>UniAccess <span>Login</span></h1>
-                    <p>Enter your credentials to synchronize with Sensei AI</p>
+                    <p>Authorize access to the academic matrix</p>
                 </div>
 
-                {error && <div className="error-msg">{error}</div>}
+                {successMsg && (
+                    <motion.div 
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="success-msg"
+                        style={{
+                            background: 'rgba(0, 255, 157, 0.1)',
+                            color: 'var(--neon-cyan)',
+                            border: '1px solid var(--neon-cyan)',
+                            padding: '12px',
+                            borderRadius: '8px',
+                            marginBottom: '20px',
+                            fontSize: '0.9rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '10px'
+                        }}
+                    >
+                        <CheckCircle2 size={16} /> {successMsg}
+                    </motion.div>
+                )}
 
-                <form onSubmit={handleLogin} autoComplete="off">
+                {error && (
+                    <motion.div 
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="error-msg"
+                    >
+                        {error}
+                    </motion.div>
+                )}
+
+                <form onSubmit={handleLogin} autoComplete="on">
                     <div className="input-group">
-                        <label>Email Address</label>
+                        <label><Mail size={14} style={{marginRight: '8px'}}/> Email Address</label>
                         <input 
                             type="email" 
-                            placeholder="Email" 
+                            placeholder="agent@uniaccess.edu" 
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required 
-                            autoComplete="off"
                         />
                     </div>
 
                     <div className="input-group">
-                        <label>Password</label>
-                        <input 
-                            type="password" 
-                            placeholder="Password" 
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required 
-                            autoComplete="off"
-                        />
+                        <label><Lock size={14} style={{marginRight: '8px'}}/> Password</label>
+                        <div className="password-input-wrapper" style={{position: 'relative'}}>
+                            <input 
+                                type={showPassword ? "text" : "password"} 
+                                placeholder="••••••••" 
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required 
+                                style={{paddingRight: '3.5rem'}}
+                            />
+                            <button 
+                                type="button"
+                                className="password-toggle"
+                                onClick={() => setShowPassword(!showPassword)}
+                                style={{
+                                    position: 'absolute',
+                                    right: '15px',
+                                    top: '50%',
+                                    transform: 'translateY(-50%)',
+                                    background: 'transparent',
+                                    border: 'none',
+                                    color: 'rgba(255,255,255,0.4)',
+                                    cursor: 'pointer'
+                                }}
+                            >
+                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                            </button>
+                        </div>
                     </div>
 
                     <button type="submit" className="login-btn" disabled={loading}>
-                        {loading ? "Authenticating..." : "Login to System"}
+                        {loading ? (
+                            <span style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px'}}>
+                                <div className="spinner"></div> AUTHENTICATING...
+                            </span>
+                        ) : (
+                            <span style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px'}}>
+                                <LogIn size={18} /> INITIALIZE LOGIN
+                            </span>
+                        )}
                     </button>
                 </form>
 
                 <p className="auth-footer">
-                    New student? <Link to="/signup">Create an Account</Link>
+                    New operative? <Link to="/signup">Request Access</Link>
                 </p>
+                <div style={{textAlign: 'center', marginTop: '1rem'}}>
+                    <a href="#" onClick={(e) => { e.preventDefault(); alert("Neural override required: Please contact Admin to reset your access code."); }} style={{fontSize: '0.8rem', color: 'rgba(255,255,255,0.3)', textDecoration: 'none'}}>Lost access code?</a>
+                </div>
             </div>
         </div>
     );

@@ -33,10 +33,10 @@ const AIBot = () => {
         "How do I apply for a gate pass?",
         "When are the exams?"
     ] : [
-        "Syllabus for DBMS",
-        "Important topics in AI",
-        "Machine Learning unit 1 summary",
-        "Operating Systems practice questions"
+        "Syllabus for Natural Language Processing",
+        "Important topics in Automata and Compiler Design",
+        "Introduction to Data Science unit 1 summary",
+        "Software Engineering practice questions"
     ];
 
     // Auto-scroll to bottom

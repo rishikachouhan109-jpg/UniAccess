@@ -6,8 +6,8 @@ const register = async (req, res) => {
     console.log("📝 Registration attempt:", req.body);
     const { name, email, password, role, department, studentId, facultyId } = req.body;
     try {
-        // Check if user already exists
-        let user = await User.findOne({ email });
+        // Check if user already exists (case-insensitive)
+        let user = await User.findOne({ email: email.toLowerCase() });
         if (user) {
             console.log("❌ User already exists:", email);
             return res.status(400).json({ error: "User already exists!" });
@@ -19,7 +19,7 @@ const register = async (req, res) => {
 
         const newUser = new User({ 
             name, 
-            email, 
+            email: email.toLowerCase(), 
             password: hashedPassword, 
             role: role || 'student', 
             department, 
@@ -36,10 +36,11 @@ const register = async (req, res) => {
 };
 
 const login = async (req, res) => {
-    console.log("🔑 Login attempt:", req.body.email);
     const { email, password } = req.body;
+    console.log("🔑 Login attempt:", email);
     try {
-        const user = await User.findOne({ email });
+        // Find user with case-insensitive email
+        const user = await User.findOne({ email: email.toLowerCase() });
 
         if (!user) {
             console.log("❌ User not found:", email);
