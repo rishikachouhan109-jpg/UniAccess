@@ -18,6 +18,9 @@ const OnlineAttendance = () => {
     const [activeTab, setActiveTab] = useState('attendance');
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedAssignment, setSelectedAssignment] = useState(null);
+    const [gradingStudent, setGradingStudent] = useState(null);
+    const [gradeValue, setGradeValue] = useState('');
+    const [gradeComment, setGradeComment] = useState('');
     const [assignments] = useState([
         { id: 1, title: 'Natural Language Processing Project', dueDate: '2026-04-10', status: 'Pending Review', submissions: 12, total: 40 },
         { id: 2, title: 'Automata and Compiler Design Quiz', dueDate: '2026-04-08', status: 'Graded', submissions: 38, total: 40 },
@@ -74,6 +77,14 @@ const OnlineAttendance = () => {
             console.error("❌ Sync Error:", err);
             alert("Protocol Failure: Could not sync presence.");
         }
+    };
+
+    const submitGrade = (e) => {
+        e.preventDefault();
+        alert(`Grade Synced: ${gradingStudent.name} received ${gradeValue} for ${selectedAssignment.title}\nComment: ${gradeComment}`);
+        setGradingStudent(null);
+        setGradeValue('');
+        setGradeComment('');
     };
 
     const tabs = userRole === 'faculty' ? [
@@ -200,8 +211,46 @@ const OnlineAttendance = () => {
 
                     {activeTab === 'assignments' && (
                         <motion.div key="assignments" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="info-box wide aesthetic-card">
-                            <h3 className="glow-label">{selectedAssignment ? `SUBMISSIONS: ${selectedAssignment.title}` : 'ASSIGNMENT TERMINAL'}</h3>
-                            {selectedAssignment ? (
+                            <h3 className="glow-label">
+                                {gradingStudent 
+                                    ? `EVALUATING: ${gradingStudent.name}` 
+                                    : (selectedAssignment ? `SUBMISSIONS: ${selectedAssignment.title}` : 'ASSIGNMENT TERMINAL')}
+                            </h3>
+                            
+                            {gradingStudent ? (
+                                <div style={{ marginTop: '2rem' }}>
+                                    <button onClick={() => setGradingStudent(null)} className="back-btn" style={{ marginBottom: '1.5rem', background: 'transparent', border: '1px solid var(--neon-pink)', color: 'var(--neon-pink)', padding: '0.4rem 0.8rem', cursor: 'pointer', fontSize: '0.7rem' }}>
+                                        <ChevronLeft size={14} /> CANCEL EVALUATION
+                                    </button>
+                                    
+                                    <form onSubmit={submitGrade} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                                        <div className="input-group">
+                                            <label style={{ color: 'var(--neon-cyan)', fontSize: '0.8rem' }}>MARKS (OUT OF 100)</label>
+                                            <input 
+                                                type="number" 
+                                                className="aesthetic-input" 
+                                                value={gradeValue}
+                                                onChange={(e) => setGradeValue(e.target.value)}
+                                                placeholder="e.g. 95" 
+                                                required 
+                                            />
+                                        </div>
+                                        <div className="input-group">
+                                            <label style={{ color: 'var(--neon-cyan)', fontSize: '0.8rem' }}>FEEDBACK / COMMENTS</label>
+                                            <textarea 
+                                                className="aesthetic-input" 
+                                                value={gradeComment}
+                                                onChange={(e) => setGradeComment(e.target.value)}
+                                                placeholder="Excellent logic and code structure..." 
+                                                style={{ minHeight: '120px', resize: 'vertical', padding: '1rem' }}
+                                            />
+                                        </div>
+                                        <button type="submit" className="glow-submit-btn" style={{ width: '100%', padding: '1rem' }}>
+                                            SYNC GRADE TO MATRIX
+                                        </button>
+                                    </form>
+                                </div>
+                            ) : selectedAssignment ? (
                                 <div style={{ marginTop: '2rem' }}>
                                     <button onClick={() => setSelectedAssignment(null)} className="back-btn" style={{ marginBottom: '1.5rem', background: 'transparent', border: '1px solid var(--neon-purple)', color: 'var(--neon-purple)', padding: '0.4rem 0.8rem', cursor: 'pointer', fontSize: '0.7rem' }}>
                                         <ChevronLeft size={14} /> BACK TO LIST
@@ -214,7 +263,11 @@ const OnlineAttendance = () => {
                                                     <p style={{ color: 'var(--text-silver)' }}>SUBMITTED: 2026-04-05 • STATUS: Pending Review</p>
                                                 </div>
                                                 <div style={{ display: 'flex', gap: '1rem' }}>
-                                                    <button className="status-pill approved" style={{ cursor: 'pointer' }}>GRADE</button>
+                                                    <button 
+                                                        onClick={() => setGradingStudent(stu)}
+                                                        className="status-pill approved" 
+                                                        style={{ cursor: 'pointer', background: 'var(--neon-cyan)', color: '#000', border: 'none', fontWeight: 'bold' }}
+                                                    >GRADE</button>
                                                     <button className="icon-action-btn"><Download size={16} /></button>
                                                 </div>
                                             </div>
